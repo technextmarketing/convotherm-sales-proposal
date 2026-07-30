@@ -1,0 +1,121 @@
+/* ============================================================
+   Convotherm brand overlay for the Odoo replica design system.
+   Loaded AFTER odoo-replica.css — only re-tints the accent so the
+   proposal reads as Convotherm's, not Odoo's.
+   Palette sampled from the live convotherm.com DOM:
+     primary red #C8102E · light #F26173 · dark #96091F
+     near-black #0A0A0A / #141414 · light #F7F7F7 · body grey #444
+   Convotherm uses Open Sans and no display face.
+   ============================================================ */
+:root{
+  --purple:#C8102E;
+  --purple-dark:#96091F;
+  --purple-light:#FBE7EA;
+  --teal:#96091F;
+  --coral:#F26173;
+  --ink:#0A0A0A;
+  --body:#444444;
+  --muted:#8A8A8A;
+  --line:#E4E4E4;
+  --bg-alt:#F7F7F7;
+}
+
+/* Convotherm has no handwriting face — headings run in Open Sans 800.
+   Open Sans is wider than Caveat at the same px, so sizes step down. */
+body{font-family:'Open Sans',system-ui,-apple-system,sans-serif;font-size:16.5px}
+h1,h2,h3{font-family:'Open Sans',system-ui,sans-serif;font-weight:800;letter-spacing:-.025em;line-height:1.12}
+.section-h{font-size:clamp(1.9rem,3.4vw,2.7rem)}
+.page-hero h1{font-size:clamp(1.9rem,4vw,3rem);max-width:15em}
+.od-card h3{font-family:'Open Sans',sans-serif}
+
+/* Accent-dependent utility classes from the base sheet */
+.ink-purple{color:var(--purple);text-decoration-color:rgba(200,16,46,.45)}
+.w-coral{color:#C8102E}
+.od-hl-coral{background:rgba(242,97,115,.32)}
+.od-u-blue{background:linear-gradient(#C8102E,#C8102E) 0 90%/100% 5px no-repeat}
+.od-u-teal{background:linear-gradient(#F26173,#F26173) 0 90%/100% 5px no-repeat}
+
+/* Warm-cream hero backgrounds → Convotherm's cool near-white */
+.page-hero,.hero{background:linear-gradient(180deg,#F7F7F7 0%,#fff 64%)}
+
+/* Sharp-ish corners suit the brand's industrial tone better than pills */
+.btn{border-radius:4px}
+.chip{border-radius:4px}
+
+/* ---- Page furniture shared by the proposal pages ---- */
+.xc-img{display:block;width:100%;border-radius:12px;border:1px solid var(--line);
+  box-shadow:0 26px 60px -26px rgba(10,10,10,.30)}
+.xc-shot{max-width:960px;margin:44px auto 0}
+.xc-section{padding:76px 0}
+.xc-section.alt{background:var(--bg-alt)}
+
+.img-duo{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:960px;margin:40px auto 0}
+@media(max-width:640px){.img-duo{grid-template-columns:1fr}}
+
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;max-width:1020px;margin:44px auto 0;text-align:left}
+@media(max-width:820px){.feat-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){.feat-grid{grid-template-columns:1fr}}
+.feat-grid h4{font-size:15.5px;font-weight:800;color:var(--ink);margin-bottom:6px;letter-spacing:-.01em}
+.feat-grid p{font-size:14px;color:var(--body);line-height:1.65}
+
+.advisor-list{list-style:none;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:28px}
+.advisor-list li{background:#fff;border:1px solid var(--line);border-radius:4px;padding:6px 15px;
+  font-size:12.5px;font-weight:600;color:var(--body)}
+
+.stat-row{display:flex;justify-content:center;gap:52px;flex-wrap:wrap;margin-top:40px}
+.stat-item{text-align:center}
+.stat-num{font-size:2.6rem;font-weight:800;color:var(--purple);line-height:1;letter-spacing:-.03em}
+.stat-label{font-size:13px;color:var(--muted);font-weight:600;margin-top:8px;max-width:12em}
+
+/* Dark band — Convotherm's near-black with a red wash */
+.mobile-band{background:linear-gradient(160deg,#050505 0%,#141414 55%,#0A0A0A 100%);
+  color:#fff;padding:68px 0;text-align:center;position:relative;overflow:hidden}
+.mobile-band::before{content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 60% 70% at 50% 0%,rgba(200,16,46,.16) 0%,transparent 65%)}
+.mobile-band .container{position:relative}
+.mobile-band h2{font-size:clamp(1.7rem,3vw,2.2rem);color:#fff;margin-bottom:16px}
+.mobile-band p{color:rgba(255,255,255,.82);font-size:16.5px;max-width:640px;margin:0 auto 30px}
+.mobile-pill{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:4px;
+  padding:8px 18px;font-size:12.5px;font-weight:600;color:#fff;display:inline-block;margin:5px}
+
+/* Customer quote block, mirroring the Odoo industry-page testimonial */
+.quote-band{max-width:820px;margin:0 auto;text-align:center}
+.quote-band blockquote{font-size:clamp(1.25rem,2.4vw,1.7rem);font-weight:700;color:var(--ink);
+  line-height:1.45;letter-spacing:-.02em}
+.quote-band .q-mark{font-size:3.4rem;line-height:1;color:var(--purple);font-weight:800;display:block;margin-bottom:6px}
+.quote-band cite{display:block;margin-top:22px;font-style:normal;font-size:14px;color:var(--muted);font-weight:600}
+.quote-band cite b{display:block;color:var(--ink);font-size:15.5px;font-weight:800}
+.quote-note{font-size:12px;color:var(--muted);margin-top:18px}
+
+/* App strip */
+.app-strip{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;max-width:900px;margin:44px auto 0}
+@media(max-width:820px){.app-strip{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:460px){.app-strip{grid-template-columns:repeat(2,1fr)}}
+.app-strip .app-tile small{display:block;font-size:11.5px;color:var(--muted);font-weight:600;text-align:center;line-height:1.4}
+
+/* Scope table */
+.scope-table{max-width:900px;margin:40px auto 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.scope-row{display:grid;grid-template-columns:200px 1fr;gap:0;border-bottom:1px solid var(--line)}
+.scope-row:last-child{border-bottom:none}
+.scope-row>div{padding:16px 22px}
+.scope-row>div:first-child{background:var(--bg-alt);font-weight:800;color:var(--ink);font-size:14px}
+.scope-row>div:last-child{font-size:14.5px;color:var(--body);line-height:1.6}
+@media(max-width:640px){.scope-row{grid-template-columns:1fr}.scope-row>div:first-child{padding-bottom:6px}}
+
+.benefit-band{background:var(--purple)}
+
+/* Installed-base strip — the four maxx models Odoo would track by serial */
+.model-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;max-width:960px;margin:44px auto 0}
+@media(max-width:640px){.model-strip{grid-template-columns:1fr 1fr}}
+.model-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 14px 16px;text-align:center}
+.model-card img{width:100%;height:150px;object-fit:contain;margin-bottom:12px}
+.model-card b{display:block;font-size:15px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.model-card small{display:block;font-size:11.5px;color:var(--muted);font-weight:600;margin-top:3px}
+
+/* Three brand marks plus a hamburger will not fit a 375px nav */
+@media(max-width:520px){
+  .brand-logo{height:20px}
+  .brand-logo-tn{height:17px}
+  .brand i{font-size:13px}
+  .brand{gap:6px}
+}
