@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="./odoo-replica.css?v=1"/>
-<link rel="stylesheet" href="./convotherm.css?v=1"/>
+<link rel="stylesheet" href="./odoo-replica.css?v=2"/>
+<link rel="stylesheet" href="./convotherm.css?v=2"/>
 </head>
 <body>
 
@@ -25,7 +25,10 @@
     </a>
     <button class="nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
     <div class="nav-links">
-      <a href="hvac-services.html" class="active">HVAC &amp; Service Operations</a>
+      <a href="#flow">Process flow</a>
+      <a href="#features">Features</a>
+      <a href="#apps">Apps</a>
+      <a href="#scope">Scope</a>
     </div>
   </div>
 </nav>
@@ -34,8 +37,8 @@
 <header class="page-hero">
   <div class="container">
     <span class="eyebrow">Odoo HVAC Services blueprint · set up by TechNext</span>
-    <h1>All you need to digitize <span class="ink-purple">Convotherm's service business</span></h1>
-    <p class="section-sub center">From installation and commissioning to ConvoVent ventilation work, preventive maintenance and spare parts — Odoo simplifies every workflow behind the maxx, balances the technician team, and keeps every project running on time.</p>
+    <h1>All you need to digitize Convotherm's <span class="mk mk-under">service business</span></h1>
+    <p class="section-sub center">From installation to maintenance, Odoo simplifies the workflows behind the maxx, optimizes teams, and keeps every project running on time.</p>
     <ul class="advisor-list">
       <li>Drag-and-drop technician scheduling</li>
       <li>Serial-number device history</li>
@@ -49,8 +52,8 @@
 
 <section class="xc-section" style="padding-top:0">
   <div class="container">
-    <div class="xc-shot" style="margin-top:0">
-      <img class="xc-img" src="./img/odoo-pages/hvac/hero-text-image.webp" alt="Odoo for HVAC and equipment service businesses"/>
+    <div class="xc-shot hero-arch" style="margin-top:0">
+      <img src="./img/odoo-pages/hvac/hero-text-image.webp" alt="Odoo for HVAC and equipment service businesses"/>
     </div>
   </div>
 </section>
@@ -67,22 +70,142 @@
   </div>
 </section>
 
+<!-- ============ END-TO-END PROCESS FLOW ============ -->
+<section class="xc-section" id="flow">
+  <div class="container center">
+    <span class="eyebrow">The process, end to end</span>
+    <h2 class="section-h">One service request. <span class="mk mk-fill">Four teams.</span> Zero re-keying.</h2>
+    <p class="section-sub center">This is the standard Odoo HVAC Services flow, mapped to Convotherm's teams. Each hand-off below is a status change inside one database — not an email, a call, or a re-typed job sheet.</p>
+
+    <div class="flow">
+
+      <!-- Lane 1 · Customer -->
+      <div class="lane">
+        <div class="lane-head">
+          <b>Customer</b>
+          <span class="lane-app"><img src="./img/odoo-live/icons/website.svg" alt=""/>Portal</span>
+        </div>
+        <div class="lane-body">
+          <div class="track">
+            <div class="node start">Service<br/>request</div>
+            <span class="arrow">&rarr;</span>
+            <div class="node wide">Raises a fault, install or PM request<span class="node-note">Portal, email or phone</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lane 2 · Helpdesk -->
+      <div class="lane">
+        <div class="lane-head">
+          <b>Helpdesk<br/>(Intake)</b>
+          <span class="lane-app"><img src="./img/odoo-live/icons/helpdesk.svg" alt=""/>Helpdesk</span>
+        </div>
+        <div class="lane-body">
+          <div class="track">
+            <div class="node hl">Log request &amp; details<span class="node-note">Ticket + device serial</span></div>
+            <span class="arrow">&rarr;</span>
+            <div class="node">Warranty &amp; contract check<span class="node-note">Chargeable or covered</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lane 3 · Field Service -->
+      <div class="lane">
+        <div class="lane-head">
+          <b>Field Service</b>
+          <span class="lane-app"><img src="./img/odoo-live/icons/planning_field_service.svg" alt=""/>Field Service</span>
+          <span class="lane-app"><img src="./img/odoo-live/icons/sign.svg" alt=""/>Sign</span>
+        </div>
+        <div class="lane-body">
+          <div class="track">
+            <div class="node">Schedule appointment</div>
+            <span class="arrow">&rarr;</span>
+            <div class="node">Dispatch technician</div>
+            <span class="arrow">&rarr;</span>
+            <div class="node">Travel &amp; check in on site</div>
+            <span class="arrow">&rarr;</span>
+            <div class="node">Diagnose system</div>
+            <span class="arrow">&rarr;</span>
+            <div class="node">Present options &amp; quote</div>
+            <span class="arrow">&rarr;</span>
+            <div class="node gate" title="Customer approves?"><span>&times;</span></div>
+          </div>
+
+          <div class="branch">
+            <div class="branch-track">
+              <span class="branch-tag yes">Yes</span>
+              <div class="node">Perform repair</div>
+              <span class="arrow">&rarr;</span>
+              <div class="node">Test &amp; verify operation</div>
+              <span class="arrow">&rarr;</span>
+              <div class="node hl">Worksheet &amp; signature<span class="node-note">Signed on the phone</span></div>
+              <span class="arrow">&darr;</span>
+              <span class="node-note" style="margin:0">Hands off to Accounting</span>
+            </div>
+            <div class="branch-track">
+              <span class="branch-tag no">No</span>
+              <div class="node">Close work order</div>
+              <span class="arrow">&rarr;</span>
+              <div class="node end declined">Job<br/>declined</div>
+              <span class="node-note" style="margin:0 0 0 6px">Quote stays on the device record for follow-up</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lane 4 · Accounting -->
+      <div class="lane">
+        <div class="lane-head">
+          <b>Accounting<br/>(Invoicing)</b>
+          <span class="lane-app"><img src="./img/odoo-live/icons/account.svg" alt=""/>Invoicing</span>
+        </div>
+        <div class="lane-body">
+          <div class="track">
+            <div class="node hl wide">Generate invoice<span class="node-note">Parts + labour + travel, pre-priced</span></div>
+            <span class="arrow">&rarr;</span>
+            <div class="node msg">Payment received<span class="node-note">Message event</span></div>
+            <span class="arrow">&rarr;</span>
+            <div class="node">Record payment &amp; close job</div>
+            <span class="arrow">&rarr;</span>
+            <div class="node end">Job<br/>closed</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="flow-legend">
+      <span><i>&#9711;</i> Start / end event</span>
+      <span><i>&#9671;</i> Decision gateway</span>
+      <span><i>&#9647;</i> Task</span>
+      <span>Dashed &mdash; message event</span>
+      <span>Red outline &mdash; the step that replaces paper today</span>
+    </div>
+    <p class="quote-note center" style="max-width:800px;margin:20px auto 0">Fourteen steps, four teams, one record. The gateway is the only place the flow branches — and either branch still closes the work order, so nothing is left open in the system.</p>
+  </div>
+</section>
+
 <!-- ============ 1 · OPTIMIZED FIELD SCHEDULING ============ -->
-<section class="xc-section">
+<section class="xc-section alt">
   <div class="container">
     <div class="od-row">
-      <div class="od-media"><img class="main xc-img" src="./img/odoo-pages/hvac/hvac-field-service.webp" alt="Odoo Field Service drag-and-drop planning calendar and map view"/></div>
       <div class="od-copy">
-        <h2>Optimized field <span class="od-u-blue">scheduling</span></h2>
+        <h2>Optimized field <span class="mk mk-under">scheduling</span></h2>
         <p><b>Plan, assign, and track technician tasks</b> with a drag-and-drop calendar and map view, balancing workloads and ensuring timely service delivery.</p>
         <p style="margin-top:14px">For Convotherm that means one board holding installation days, commissioning visits, contracted preventive-maintenance calls and breakdown callouts side by side — so a maxx 20.20 install and a hood service in the same city get routed to the same engineer on the same run.</p>
         <div class="chip-row left"><span class="chip">Gantt</span><span class="chip">Calendar</span><span class="chip">Map</span><span class="chip">Kanban</span></div>
+      </div>
+      <div class="od-media">
+        <div class="shot-stack">
+          <img class="xc-img back" src="./img/odoo-pages/hvac/hvac-field-service2.webp" alt="Odoo Field Service task detail with worksheet and time logging"/>
+          <img class="xc-img front" src="./img/odoo-pages/hvac/hvac-field-service.webp" alt="Odoo Field Service drag-and-drop planning calendar and map view"/>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="xc-section alt">
+<section class="xc-section">
   <div class="container center">
     <h2 class="section-h">Three views. One service calendar.</h2>
     <p class="section-sub center">The service coordinator switches between planning views in one click — capacity first, then territory, then status. No second spreadsheet, no WhatsApp thread deciding who goes where.</p>
@@ -91,29 +214,25 @@
       <div class="stat-item"><div class="stat-num">3</div><div class="stat-label">Planning views — Gantt, Map, Kanban</div></div>
       <div class="stat-item"><div class="stat-num">0</div><div class="stat-label">Paper job cards needed</div></div>
     </div>
-    <div class="img-duo">
-      <img class="xc-img" src="./img/odoo-pages/hvac/hvac-field-service2.webp" alt="Odoo Field Service task detail with worksheet and time logging"/>
+    <div class="xc-shot">
       <img class="xc-img" src="./img/convotherm/service-team.jpg" alt="Convotherm service engineer on site"/>
     </div>
   </div>
 </section>
 
-<!-- ============ 2 · FULL DEVICE TRACEABILITY ============ -->
-<section class="xc-section">
-  <div class="container">
-    <div class="od-row flip">
-      <div class="od-media"><img class="main xc-img" src="./img/convotherm/service-design.jpg" alt="Convotherm maxx — service-friendly design"/></div>
-      <div class="od-copy">
-        <h2>Full device <span class="od-u-teal">traceability</span></h2>
-        <p><b>Access customer devices, serial numbers, and maintenance history instantly</b> — enabling faster troubleshooting, warranty checks, and proactive service management.</p>
-        <p style="margin-top:14px">Every maxx leaves Eglfing with a serial number. In Odoo that serial becomes a lot-tracked device record on the customer: install date, warranty end, every ConvoClean cycle logged, every part replaced, every engineer who opened the door. An inbound call is answered with history on screen instead of a search through job files.</p>
-        <div class="chip-row left"><span class="chip">Serial / lot tracking</span><span class="chip">Warranty status</span><span class="chip">Full repair history</span></div>
-      </div>
+<!-- ============ 2 · FULL DEVICE TRACEABILITY (centred, per reference) ============ -->
+<section class="xc-section alt">
+  <div class="container center">
+    <h2 class="section-h">Full device <span class="mk mk-scribble">traceability</span></h2>
+    <p class="section-sub center"><b>Access customer devices, serial numbers, and maintenance history instantly</b> — enabling faster troubleshooting, warranty checks, and proactive service management.</p>
+    <p class="section-sub center" style="margin-top:16px">Every maxx leaves Eglfing with a serial number. In Odoo that serial becomes a lot-tracked device record on the customer: install date, warranty end, every ConvoClean cycle logged, every part replaced, every engineer who opened the door. An inbound call is answered with history on screen instead of a search through job files.</p>
+    <div class="xc-shot">
+      <img class="xc-img" src="./img/odoo-pages/hvac/hvac-inventory.webp" alt="Odoo — customer device records, serial numbers and service history"/>
     </div>
   </div>
 </section>
 
-<section class="xc-section alt">
+<section class="xc-section">
   <div class="container center">
     <h2 class="section-h">The device record does the remembering.</h2>
     <div class="feat-grid">
@@ -134,13 +253,17 @@
   </div>
 </section>
 
-<!-- ============ 3 · RECURRING MAINTENANCE REVENUES ============ -->
-<section class="xc-section">
+<!-- ============ 3 · RECURRING MAINTENANCE REVENUES (image on blob, per reference) ============ -->
+<section class="xc-section alt">
   <div class="container">
     <div class="od-row">
-      <div class="od-media"><img class="main xc-img" src="./img/odoo-pages/hvac/hvac-subscriptions.webp" alt="Odoo Subscriptions — recurring maintenance contracts"/></div>
+      <div class="od-media">
+        <div class="shape-circle">
+          <img class="xc-img" src="./img/odoo-pages/hvac/hvac-subscriptions.webp" alt="Odoo Subscriptions — recurring maintenance contracts"/>
+        </div>
+      </div>
       <div class="od-copy">
-        <h2>Recurring maintenance <span class="od-u-blue">revenues</span></h2>
+        <h2>Recurring maintenance <span class="mk mk-fill">revenues</span></h2>
         <p><b>Transform one-off maintenance into ongoing service contracts</b> with subscriptions and recurring tasks — keeping technicians busy, customers happy, and revenues predictable month after month.</p>
         <p style="margin-top:14px">A maxx sale becomes an annuity: a service plan is quoted alongside the oven, billed on a schedule by Odoo Subscriptions, and it generates its own preventive-maintenance work orders. The kitchen never lapses; the service book never empties.</p>
         <div class="chip-row left"><span class="chip">Auto-renewal</span><span class="chip">Scheduled billing</span><span class="chip">MRR reporting</span><span class="chip">Churn alerts</span></div>
@@ -150,20 +273,22 @@
 </section>
 
 <!-- ============ 4 · REGULATED INTERVENTIONS ============ -->
-<section class="xc-section alt">
+<section class="xc-section">
   <div class="container">
-    <div class="od-row flip">
-      <div class="od-media"><img class="main xc-img" src="./img/odoo-pages/hvac/hvac-refrigerant.webp" alt="Odoo — logging regulated refrigerant manipulations during an intervention"/></div>
+    <div class="od-row">
       <div class="od-copy">
-        <h2>Regulated interventions, <span class="ink-purple">check!</span></h2>
+        <h2>Regulated interventions, <span class="mk mk-circle">check!</span></h2>
         <p><b>Monitor regulated manipulations during interventions</b> and adhere to monitoring regulations.</p>
         <p style="margin-top:14px">Odoo's HVAC build logs refrigerant handled per job — recovered, charged, leak-tested — with the engineer's certification attached. For Convotherm the same field set covers the F-gas side of ConvoVent condensation and heat-recovery units, and the identical mechanism records ConvoClean chemical consumption and HygieniCare checks per intervention. The report is a filter, not a rebuild.</p>
       </div>
+      <div class="od-media">
+        <div class="shot-stack">
+          <img class="xc-img back" src="./img/odoo-pages/hvac/hvac-reporting-refrigerant.webp" alt="Odoo reporting on regulated manipulations"/>
+          <img class="xc-img front" src="./img/odoo-pages/hvac/hvac-refrigerant.webp" alt="Odoo — logging regulated manipulations during an intervention"/>
+        </div>
+      </div>
     </div>
-    <div class="xc-shot">
-      <img class="xc-img" src="./img/odoo-pages/hvac/hvac-reporting-refrigerant.webp" alt="Odoo reporting on regulated refrigerant manipulations"/>
-    </div>
-    <p class="quote-note center" style="max-width:780px;margin:18px auto 0">Odoo ships this as refrigerant tracking for HVAC contractors. Which regulated items Convotherm logs — F-gas, cleaning chemicals, water treatment — is a configuration decision at implementation, not a development one.</p>
+    <p class="quote-note center" style="max-width:800px;margin:34px auto 0">Odoo ships this as refrigerant tracking for HVAC contractors. Which regulated items Convotherm logs — F-gas, cleaning chemicals, water treatment — is a configuration decision at implementation, not a development one.</p>
   </div>
 </section>
 
@@ -185,11 +310,20 @@
   </div>
 </div>
 
+<!-- ============ "THERE'S MORE" INTERSTITIAL ============ -->
+<section class="xc-section" style="padding-bottom:0" id="features">
+  <div class="container">
+    <div class="npc">
+      <div class="npc-avatar">TN</div>
+      <div class="npc-bubble">Done! <b>But wait — there's more.</b></div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ ALL THE FEATURES ============ -->
-<section class="xc-section">
+<section class="xc-section alt">
   <div class="container center">
-    <span class="eyebrow">But wait — there's more</span>
-    <h2 class="section-h">All the features, <span class="ink-purple">done right</span>.</h2>
+    <h2 class="section-h">All the features, <span class="mk mk-scribble">done right</span>.</h2>
     <div class="feat-grid">
       <div><h4>Project-based quoting</h4><p>Build accurate quotations from predefined templates tailored to a maxx installation, a ventilation retrofit or a maintenance plan — equipment, labour, travel and commissioning in one document.</p></div>
       <div><h4>Inventory control</h4><p>Track spare parts, seals, filters and ConvoClean consumables with smart reordering rules — across the central warehouse and each engineer's van — so a repair is never postponed for a part.</p></div>
@@ -198,38 +332,41 @@
       <div><h4>Preventive maintenance</h4><p>Automate recurring service visits from the contract so breakdowns fall, uptime rises, and no contractual obligation is quietly missed.</p></div>
       <div><h4>Seamless invoicing</h4><p>Turn a completed work order into an invoice in one click — parts, labour and travel already priced — and get paid faster with no extra admin.</p></div>
     </div>
-    <div class="img-duo">
-      <img class="xc-img" src="./img/odoo-pages/hvac/hvac-inventory.webp" alt="Odoo Inventory — spare parts and van stock"/>
+    <div class="xc-shot">
       <img class="xc-img" src="./img/convotherm/specs.jpg" alt="Convotherm maxx technical specification"/>
     </div>
   </div>
 </section>
 
 <!-- ============ ONE NEED, ONE APP ============ -->
-<section class="xc-section alt">
+<section class="xc-section" id="apps">
   <div class="container center">
-    <h2 class="section-h">One need, one app. <span class="ink-purple">Expand as you grow.</span></h2>
-    <p class="section-sub center">The Odoo HVAC Services blueprint starts on six apps. Everything else in Odoo — Manufacturing, Helpdesk, Marketing, eCommerce for spares — plugs into the same database when Convotherm is ready for it.</p>
-    <div class="app-strip">
-      <div class="app-tile"><img src="./img/odoo-live/icons/sale_management.svg" alt="Odoo Sales"/><span>Sales</span><small>Quote installs &amp; plans</small></div>
-      <div class="app-tile"><img src="./img/odoo-live/icons/account.svg" alt="Odoo Invoicing"/><span>Invoicing</span><small>Send invoices, receive bills</small></div>
-      <div class="app-tile"><img src="./img/odoo-live/icons/planning_field_service.svg" alt="Odoo Field Service"/><span>Field Service</span><small>Plan on-site duties</small></div>
-      <div class="app-tile"><img src="./img/odoo-live/icons/contacts.svg" alt="Odoo Contacts"/><span>Contacts</span><small>Customers, sites &amp; dealers</small></div>
-      <div class="app-tile"><img src="./img/odoo-live/icons/sale_subscription.svg" alt="Odoo Subscriptions"/><span>Subscriptions</span><small>Capture recurring revenue</small></div>
-      <div class="app-tile"><img src="./img/odoo-live/icons/stock.svg" alt="Odoo Inventory"/><span>Inventory</span><small>Parts &amp; van stock, live</small></div>
+    <h2 class="section-h">One <span class="mk mk-under">need</span>, one <span class="mk mk-under">app</span>. Expand as you grow.</h2>
+    <p class="section-sub center">The Odoo HVAC Services blueprint runs on six core apps. Helpdesk and Sign join them to close the intake and signature steps in the flow above. Everything else in Odoo plugs into the same database when Convotherm is ready for it.</p>
+    <div class="app-cards">
+      <div class="app-card"><img src="./img/odoo-live/icons/sale_management.svg" alt="Odoo Sales icon"/><div><b>Sales</b><span>Generate sales orders</span></div></div>
+      <div class="app-card"><img src="./img/odoo-live/icons/account.svg" alt="Odoo Invoicing icon"/><div><b>Invoicing</b><span>Send invoices and receive bills</span></div></div>
+      <div class="app-card"><img src="./img/odoo-live/icons/planning_field_service.svg" alt="Odoo Field Service icon"/><div><b>Field Service</b><span>Plan on-site duties</span></div></div>
+      <div class="app-card"><img src="./img/odoo-live/icons/contacts.svg" alt="Odoo Contacts icon"/><div><b>Contacts</b><span>Manage customers</span></div></div>
+      <div class="app-card"><img src="./img/odoo-live/icons/sale_subscription.svg" alt="Odoo Subscriptions icon"/><div><b>Subscriptions</b><span>Capture recurring revenues</span></div></div>
+      <div class="app-card"><img src="./img/odoo-live/icons/stock.svg" alt="Odoo Inventory icon"/><div><b>Inventory</b><span>Track stock in real time</span></div></div>
+      <div class="app-card"><img src="./img/odoo-live/icons/helpdesk.svg" alt="Odoo Helpdesk icon"/><div><b>Helpdesk</b><span>Log and triage service requests</span></div></div>
+      <div class="app-card"><img src="./img/odoo-live/icons/sign.svg" alt="Odoo Sign icon"/><div><b>Sign</b><span>Capture customer sign-off on site</span></div></div>
+      <div class="app-card"><img src="./img/odoo-live/icons/website.svg" alt="Odoo Website icon"/><div><b>Website &amp; Portal</b><span>Let customers raise requests</span></div></div>
     </div>
   </div>
 </section>
 
 <!-- ============ SCOPE ============ -->
-<section class="xc-section">
+<section class="xc-section alt" id="scope">
   <div class="container center">
     <h2 class="section-h">What TechNext would set up.</h2>
     <p class="section-sub center">The blueprint above, configured against Convotherm's own service reality — not a generic install.</p>
     <div class="scope-table">
+      <div class="scope-row"><div>Intake</div><div>Helpdesk pipeline for inbound service requests — portal form, shared mailbox and phone — with the device serial captured at the first touch.</div></div>
       <div class="scope-row"><div>Installed base</div><div>Serial-number device records for the maxx range and ConvoVent units, imported from existing records and attached to end customers and dealers.</div></div>
       <div class="scope-row"><div>Service catalogue</div><div>Installation, commissioning, PM visit, breakdown callout and ventilation service as priced products, with travel and labour rules per region.</div></div>
-      <div class="scope-row"><div>Worksheets</div><div>Digital commissioning and PM checklists mirroring Convotherm's current paper job cards, including photo capture and customer signature.</div></div>
+      <div class="scope-row"><div>Worksheets</div><div>Digital commissioning and PM checklists mirroring Convotherm's current paper job cards, including photo capture and customer signature via Odoo Sign.</div></div>
       <div class="scope-row"><div>Contracts</div><div>Subscription templates for service plans — term, billing frequency, included visits, auto-renewal and escalation.</div></div>
       <div class="scope-row"><div>Parts &amp; van stock</div><div>Warehouse plus one stock location per engineer, with min/max reordering on fast-moving seals, filters and ConvoClean consumables.</div></div>
       <div class="scope-row"><div>Compliance logging</div><div>Regulated-manipulation fields on the intervention, configured for the item set Convotherm must report on, plus the extract report.</div></div>
@@ -250,10 +387,11 @@
       <li>Regulated manipulations logged per intervention and reportable on demand</li>
       <li>Spare parts and van stock reordered automatically, never the reason a job slips</li>
       <li>First-time-fix rate and contract revenue visible live, by region and model line</li>
+      <li>A declined quote still closes cleanly — and stays on the device record for follow-up</li>
     </ul>
   </div>
 </section>
 
-<script src="./odoo-replica.js?v=1"></script>
+<script src="./odoo-replica.js?v=2"></script>
 </body>
 </html>
